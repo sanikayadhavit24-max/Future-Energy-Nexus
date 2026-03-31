@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Renewable Energy – Powering Tomorrow"
+version = "1.0.0"
+id = "artifacts/renewable-energy"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19273
+
+[services.development]
+run = "pnpm --filter @workspace/renewable-energy run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/renewable-energy", "run", "build" ]
+publicDir = "artifacts/renewable-energy/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19273"
+BASE_PATH = "/"
